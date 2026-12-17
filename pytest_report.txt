@@ -1,0 +1,19 @@
+tests/test_arenascore.py::test_01_schema_tables_created PASSED
+tests/test_arenascore.py::test_02_indexes_and_views_created PASSED
+tests/test_arenascore.py::test_03_protocol_asc_sorting_run100m PASSED
+tests/test_arenascore.py::test_04_protocol_desc_sorting_long_jump PASSED
+tests/test_arenascore.py::test_05_medical_clearance_trigger_blocks_registration PASSED
+tests/test_arenascore.py::test_06_duplicate_athlete_in_discipline_rejected PASSED
+tests/test_arenascore.py::test_07_duplicate_bib_in_discipline_rejected PASSED
+tests/test_arenascore.py::test_08_audit_log_records_registrations_and_results PASSED
+tests/test_arenascore.py::test_09_protocol_hmac_integrity_valid PASSED
+tests/test_arenascore.py::test_10_protocol_hmac_detects_tampering PASSED
+tests/test_arenascore.py::test_11_rbac_viewer_cannot_record_result PASSED
+tests/test_arenascore.py::test_12_rbac_secretary_cannot_create_competition PASSED
+tests/test_arenascore.py::test_13_date_validation_rejects_inverted_dates PASSED
+tests/test_arenascore.py::test_14_restrict_prevents_deleting_registered_athlete PASSED
+tests/test_arenascore.py::test_15_set_null_preserves_athlete_on_team_delete PASSED
+tests/test_arenascore.py::test_16_team_summary_view_counts PASSED
+tests/test_arenascore.py::test_17_competition_readiness_view PASSED
+tests/test_arenascore.py::test_18_online_backup_and_sha256 PASSED
+=== 18 passed in 0.03s ===

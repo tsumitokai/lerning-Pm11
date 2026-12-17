@@ -1,0 +1,73 @@
+// ArenaScore DB — DBML-спецификация для dbdiagram.io (3НФ)
+Table competitions {
+  competition_id integer [pk, increment]
+  comp_code text [not null, unique]
+  title text [not null]
+  sport_kind text [not null]
+  venue text [not null]
+  start_date text [not null]
+  end_date text [not null]
+  status text [not null, default: 'scheduled']
+  created_at text [not null]
+}
+
+Table disciplines {
+  discipline_id integer [pk, increment]
+  competition_id integer [not null, ref: > competitions.competition_id]
+  disc_code text [not null]
+  title text [not null]
+  measure_unit text [not null]
+  sort_order text [not null]
+  max_entries integer [not null, default: 64]
+}
+
+Table teams {
+  team_id integer [pk, increment]
+  team_code text [not null, unique]
+  title text [not null]
+  region text [not null]
+  coach_name text [not null]
+  created_at text [not null]
+}
+
+Table athletes {
+  athlete_id integer [pk, increment]
+  license_no text [not null, unique]
+  full_name text [not null]
+  birth_year integer [not null]
+  gender text [not null]
+  sport_rank text [not null]
+  team_id integer [ref: > teams.team_id]
+  medical_valid integer [not null, default: 1]
+  registered_at text [not null]
+}
+
+Table registrations {
+  reg_id integer [pk, increment]
+  discipline_id integer [not null, ref: > disciplines.discipline_id]
+  athlete_id integer [not null, ref: > athletes.athlete_id]
+  bib_number integer [not null]
+  reg_status text [not null, default: 'confirmed']
+  registered_at text [not null]
+}
+
+Table results {
+  result_id integer [pk, increment]
+  reg_id integer [not null, unique, ref: - registrations.reg_id]
+  attempt_no integer [not null, default: 1]
+  score_value real [not null]
+  is_valid integer [not null, default: 1]
+  judge_name text [not null]
+  protocol_hash text [not null]
+  recorded_at text [not null]
+}
+
+Table audit_log {
+  log_id integer [pk, increment]
+  entity_name text [not null]
+  entity_id integer [not null]
+  action_type text [not null]
+  actor_role text [not null]
+  details text [not null]
+  logged_at text [not null]
+}
